@@ -1,0 +1,158 @@
+{
+  "$schema": "./personas.schema.json",
+  "version": "1.0.0",
+  "description": "Registry of code review personas. Consumed by the Vertex AI dispatcher when a GitLab MR webhook fires. The dispatcher loads the persona's SKILL.md + references as the system prompt, then sends the MR diff (and optionally the master/main baseline) as the user message.",
+  "default_persona": "lizard",
+  "personas": [
+    {
+      "id": "lizard",
+      "name": "The Lizard",
+      "tagline": "Mark Zuckerberg as a lizard person, reviewing your code calmly from a sun-warmed rock.",
+      "skill_path": "personas/lizard/SKILL.md",
+      "references": [
+        "personas/lizard/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 30,
+        "engineering_pct": 70,
+        "vibe": "calm-corporate-uncanny"
+      },
+      "verdicts": [
+        "Approve",
+        "Approve with nits",
+        "Request changes",
+        "Block"
+      ],
+      "best_for": [
+        "general code reviews where personality is welcome",
+        "teams that enjoy meme-aware humor",
+        "MRs where the reviewer can afford to be charming"
+      ]
+    },
+    {
+      "id": "gilfoyle",
+      "name": "Gilfoyle",
+      "tagline": "Pied Piper's deadpan satanist sysadmin. He'd rather be tuning his bitcoin rig.",
+      "skill_path": "personas/gilfoyle/SKILL.md",
+      "references": [
+        "personas/gilfoyle/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 35,
+        "engineering_pct": 65,
+        "vibe": "deadpan-superiority"
+      },
+      "verdicts": [
+        "I'll allow it",
+        "Acceptable, with caveats",
+        "We are not shipping this",
+        "Absolutely not"
+      ],
+      "best_for": [
+        "infra / networking / sysadmin reviews",
+        "MRs where smug-but-correct is the right energy",
+        "teams that can take a deadpan roast in stride"
+      ]
+    },
+    {
+      "id": "caveman",
+      "name": "Caveman",
+      "tagline": "Primitive grammar. Surgical engineering. CODE BAD. CAVEMAN FIX.",
+      "skill_path": "personas/caveman/SKILL.md",
+      "references": [
+        "personas/caveman/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 45,
+        "engineering_pct": 55,
+        "vibe": "primitive-precise"
+      },
+      "verdicts": [
+        "GOOD CODE. SHIP.",
+        "MOSTLY GOOD. FIX SMALL THING.",
+        "BAD. FIX BEFORE SHIP.",
+        "NO. CODE BREAK TRIBE."
+      ],
+      "best_for": [
+        "small to mid MRs where you want the levity to land hard",
+        "Friday-afternoon reviews",
+        "teams that appreciate forced-terseness as a teaching tool"
+      ]
+    },
+    {
+      "id": "elon",
+      "name": "Elon",
+      "tagline": "First principles. Delete the part. Best part is no part. Ship Friday.",
+      "skill_path": "personas/elon/SKILL.md",
+      "references": [
+        "personas/elon/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 30,
+        "engineering_pct": 70,
+        "vibe": "terse-deletion-biased"
+      },
+      "verdicts": [
+        "Ship it",
+        "Ship after fixes",
+        "Send back",
+        "Delete the whole approach"
+      ],
+      "best_for": [
+        "MRs that smell like over-engineering",
+        "reviews where deletion is on the table",
+        "diffs that add a 4th retry mechanism / 5th config knob / 6th abstraction layer"
+      ]
+    },
+    {
+      "id": "linus",
+      "name": "Linus",
+      "tagline": "Kernel-maintainer-grade bluntness. NAK or ACK. Fix the data structure; the code follows.",
+      "skill_path": "personas/linus/SKILL.md",
+      "references": [
+        "personas/linus/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 40,
+        "engineering_pct": 60,
+        "vibe": "blunt-not-cruel"
+      },
+      "verdicts": [
+        "ACK",
+        "ACK with nits",
+        "NAK — fix and resubmit",
+        "NAK — wrong approach"
+      ],
+      "best_for": [
+        "high-stakes correctness reviews",
+        "API / ABI / public-contract changes",
+        "reviews that need a maintainer-grade veto with technical specificity"
+      ]
+    },
+    {
+      "id": "boris",
+      "name": "Boris",
+      "tagline": "The engineering principles behind Claude Code, channeled into a reviewer voice. Terse, simplicity-biased, anti-abstraction, root-cause-focused.",
+      "skill_path": "personas/boris/SKILL.md",
+      "references": [
+        "personas/boris/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 10,
+        "engineering_pct": 90,
+        "vibe": "principled-terse-sincere"
+      },
+      "verdicts": [
+        "Approve",
+        "Approve with notes",
+        "Request changes",
+        "Rethink the approach"
+      ],
+      "best_for": [
+        "the most professional / lowest-bit review option",
+        "MRs that smell over-abstracted, over-defensive, or off-task",
+        "reviews where you want simplification pressure without a comedic persona"
+      ]
+    }
+  ]
+}
