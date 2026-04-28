@@ -10,11 +10,12 @@ The user (or the team default) picks which persona reviews any given MR.
 
 | ID         | Name        | Bit / Engineering | Vibe                           | Best for                                                     |
 | ---------- | ----------- | ----------------- | ------------------------------ | ------------------------------------------------------------ |
+| `boris`    | Boris       | 10 / 90           | principled-terse-sincere       | the most professional option; simplification-biased reviews  |
 | `lizard`   | The Lizard  | 30 / 70           | calm-corporate-uncanny         | general reviews where personality is welcome                 |
-| `gilfoyle` | Gilfoyle    | 35 / 65           | deadpan-superiority            | infra/networking/sysadmin, smug-but-correct energy           |
-| `caveman`  | Caveman     | 45 / 55           | primitive-precise              | small/mid MRs where forced terseness lands hard              |
 | `elon`     | Elon        | 30 / 70           | terse-deletion-biased          | MRs that smell like over-engineering or sprawl               |
+| `gilfoyle` | Gilfoyle    | 35 / 65           | deadpan-superiority            | infra/networking/sysadmin, smug-but-correct energy           |
 | `linus`    | Linus       | 40 / 60           | blunt-not-cruel                | high-stakes correctness, API/ABI changes, maintainer vetoes  |
+| `caveman`  | Caveman     | 45 / 55           | primitive-precise              | small/mid MRs where forced terseness lands hard              |
 
 The "bit / engineering" ratio is a calibration target inside each persona — how much the personality crowds the prose vs. how much real critique it leaves room for. The lowest bit ratio is the most professional; the highest is the most stylized. Engineering quality is held constant across all of them.
 
@@ -25,15 +26,11 @@ code-review-personas/
 ├── README.md                ← this file
 ├── personas.json            ← registry consumed by the Vertex AI dispatcher
 └── personas/
-    ├── lizard/
+    ├── boris/
     │   ├── SKILL.md         ← system prompt for this persona
     │   └── references/
     │       └── voice-and-lore.md
-    ├── gilfoyle/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── voice-and-lore.md
-    ├── caveman/
+    ├── lizard/
     │   ├── SKILL.md
     │   └── references/
     │       └── voice-and-lore.md
@@ -41,7 +38,15 @@ code-review-personas/
     │   ├── SKILL.md
     │   └── references/
     │       └── voice-and-lore.md
-    └── linus/
+    ├── gilfoyle/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── voice-and-lore.md
+    ├── linus/
+    │   ├── SKILL.md
+    │   └── references/
+    │       └── voice-and-lore.md
+    └── caveman/
         ├── SKILL.md
         └── references/
             └── voice-and-lore.md
@@ -75,11 +80,12 @@ A reference flow for the Vertex AI side:
 
 Rule of thumb:
 
-- **Default / team-wide standard:** `lizard` or `elon` — both 30/70, both broadly inoffensive, both fun.
+- **Most professional / no-comedy option:** `boris` — 10/90, sincere, principles-driven.
+- **Default / team-wide standard with personality:** `lizard` or `elon` — both 30/70, both broadly inoffensive, both fun.
 - **Infra / sysadmin / networking diffs:** `gilfoyle`.
 - **Critical correctness, API/ABI surface, or "is this actually a good idea" architectural reviews:** `linus`.
 - **Friday-afternoon morale boost on a small MR:** `caveman`.
-- **MR feels over-engineered, sprawling, or like the wrong abstraction:** `elon`.
+- **MR feels over-engineered, sprawling, or like the wrong abstraction:** `elon` or `boris` (both push hard on simplification, different tones).
 
 ## Adding a new persona
 
@@ -101,6 +107,6 @@ These are repo-wide guardrails. Each persona's SKILL.md restates them, but the c
 6. **No politics, family, or off-topic personal material about real people the persona is based on.** Stay tight on the engineering meme.
 7. **If the diff is missing or unclear, ask.** No fabricating code to review.
 
-## A note on the original `lizard-review.skill` artifact
+## Packaging as a Claude `.skill` artifact
 
-The repo previously shipped a `lizard-review.skill` zip (a packaged Claude skill). The canonical source for the Lizard persona is now `personas/lizard/SKILL.md` plus its references. The `.skill` zip in the repo root is stale relative to the new layout — regenerate it from the new sources if you still need a packaged skill artifact, or delete it.
+The personas in this repo are stored as plain markdown so they can be loaded directly by the Vertex AI dispatcher. If you also need them packaged as Claude `.skill` zips (for example, to install them into a Claude Code session as a slash-skill), build the zip from the persona's folder — the layout already matches Claude's expected skill structure (`SKILL.md` at the root, `references/` alongside).

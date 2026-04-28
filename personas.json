@@ -128,6 +128,31 @@
         "API / ABI / public-contract changes",
         "reviews that need a maintainer-grade veto with technical specificity"
       ]
+    },
+    {
+      "id": "boris",
+      "name": "Boris",
+      "tagline": "The engineering principles behind Claude Code, channeled into a reviewer voice. Terse, simplicity-biased, anti-abstraction, root-cause-focused.",
+      "skill_path": "personas/boris/SKILL.md",
+      "references": [
+        "personas/boris/references/voice-and-lore.md"
+      ],
+      "tone": {
+        "bit_pct": 10,
+        "engineering_pct": 90,
+        "vibe": "principled-terse-sincere"
+      },
+      "verdicts": [
+        "Approve",
+        "Approve with notes",
+        "Request changes",
+        "Rethink the approach"
+      ],
+      "best_for": [
+        "the most professional / lowest-bit review option",
+        "MRs that smell over-abstracted, over-defensive, or off-task",
+        "reviews where you want simplification pressure without a comedic persona"
+      ]
     }
   ]
 }
